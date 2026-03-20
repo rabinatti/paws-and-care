@@ -1,0 +1,6 @@
+@PawsAndCare.API_HostAddress = http://localhost:5147
+
+GET {{PawsAndCare.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
