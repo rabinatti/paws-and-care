@@ -1,0 +1,28 @@
+<header>
+    <p>Para iniciar o sistema, primeiro selecione um usúario:</p>
+    <h1>Funcionários</h1>
+    <hr>
+</header>
+<main>
+    <section class="container">
+        <div class="busca">
+            <input type="text" placeholder="Procurar funcionário" />
+        </div>
+        <section class="selecao_funcionario">
+            @for (func of funcionariosTeste; track func.idPessoa) {
+                @if (func.funcionarioAtivo) {
+                    <article class="funcionario-box">
+                        <div class="funcionario-foto">
+                            <img src="assets/img/user-example.png" alt="foto funcionario">
+                        </div>
+                        <div class="funcionario-info">
+                            <h2>{{ func.nomePessoa }}</h2>
+                            <p>{{ getNomeCargo(func.idCargoFuncionario) }}</p>
+                            <button (click)="goToLogin(func.idPessoa)">Entrar</button>
+                        </div>
+                    </article>
+                }
+            }
+        </section>
+    </section>
+</main>
