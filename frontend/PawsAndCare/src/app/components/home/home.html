@@ -9,11 +9,15 @@
             <input type="text" placeholder="Procurar funcionário" />
         </div>
         <section class="selecao_funcionario">
-            @for (func of funcionariosTeste; track func.idPessoa) {
+            @for (func of funcionarios; track func.idPessoa) {
                 @if (func.funcionarioAtivo) {
                     <article class="funcionario-box">
                         <div class="funcionario-foto">
-                            <img src="assets/img/user-example.png" alt="foto funcionario">
+                            @if (func.fotoPessoa === "") {
+                                <img src="assets/img/user-example.png" alt="foto funcionario {{ func.nomePessoa }}">
+                            } @else {
+                                <img src="{{ func.fotoPessoa }}" alt="foto funcionario">
+                            }
                         </div>
                         <div class="funcionario-info">
                             <h2>{{ func.nomePessoa }}</h2>
