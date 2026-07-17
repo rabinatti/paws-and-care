@@ -1,0 +1,47 @@
+@use '../../../styles.scss';
+
+.overlay-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.2s ease-out;
+}
+
+.login-box {
+    width: 960px;
+    height: 625px;
+    background-color: styles.$back-light-color;
+
+    display: flex;
+    justify-content: center;
+}
+
+.funcionario-foto {
+    width: 250px;
+    height: 250px;
+
+    box-sizing: border-box;
+
+    align-items: center;
+
+    img {
+        width: 250px;
+        height: 250px;
+
+        box-sizing: border-box;
+
+        border-radius: 50%;
+        object-fit: cover;
+        object-position: center;
+        border: 15px solid styles.$bri-color;
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to {opacity: 1; }
+}

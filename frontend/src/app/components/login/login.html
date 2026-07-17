@@ -1,0 +1,11 @@
+<div class="overlay-backdrop" (click)="fechar()">
+    <div class="login-box" (click)="$event.stopPropagation()">
+        <div class="funcionario-foto">
+            @if (funcionario.fotoPessoa === "") {
+                <img src="assets/img/user-example.png" alt="foto funcionario {{ funcionario.nomePessoa}}">
+            } @else {
+                <img src="{{ funcionario.fotoPessoa }}" alt="foto funcionario {{ funcionario.nomePessoa }}">
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,45 @@
+
+<div>
+    <!-- Site principal, seleção de funcionários -->
+    <div>
+        <header>
+            <p>Para iniciar o sistema, primeiro selecione um usúario:</p>
+            <h1>Funcionários</h1>
+            <hr>
+        </header>
+        <main>
+            <section class="container">
+                <div class="busca">
+                    <input type="text" placeholder="Procurar funcionário" />
+                </div>
+                <section class="selecao_funcionario">
+                    @for (func of funcionarios; track func.idPessoa) {
+                        @if (func.funcionarioAtivo) {
+                            <article class="funcionario-box">
+                                <div class="funcionario-foto">
+                                    @if (func.fotoPessoa === "") {
+                                        <img src="assets/img/user-example.png" alt="foto funcionario {{ func.nomePessoa }}">
+                                    } @else {
+                                        <img src="{{ func.fotoPessoa }}" alt="foto funcionario">
+                                    }
+                                </div>
+                                <div class="funcionario-info">
+                                    <h2>{{ func.nomePessoa }}</h2>
+                                    <p>{{ getNomeCargo(func.idCargoFuncionario) }}</p>
+                                    <button (click)="goToLogin(func)">Entrar</button>
+                                </div>
+                            </article>
+                        }
+                    }
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <!-- Overlay -->
+    
+    @if (modalService.funcionarioSelecionado(); as funcionario) {
+        <app-login [funcionario]="funcionario"></app-login>
+    }
+    
+</div>
