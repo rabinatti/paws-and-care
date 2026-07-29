@@ -12,7 +12,7 @@ export interface Cargo {
   de dados
 */
 
-export class Cargos_teste implements Cargo {
+export class CARGOS_MOCK implements Cargo {
     idCargo: number = 0
     nomeCargo: string = ""
     salarioInicialCargo: number = 0

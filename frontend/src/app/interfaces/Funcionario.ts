@@ -17,7 +17,7 @@ export interface Funcionario extends Pessoa {
   serão retiradas, já que os dados serão armazenados no banco  de 
   dados
 */
-export class Funcionario_teste implements Funcionario {
+export class FUNCIONARIOS_MOCK implements Funcionario {
     idPessoa: number = 0
     nomePessoa: string = ""
     cpf: string = ""
@@ -39,7 +39,7 @@ export class Funcionario_teste implements Funcionario {
     static funcionariosTeste: Funcionario[] = [
     {
         idPessoa: 1,
-        nomePessoa: "Ana",
+        nomePessoa: "Ana Maria Soares do Nascimento Silva",
         cpf: "00011122233",
         telefone: "13981111111",
         idEndereco: 1,
@@ -58,7 +58,7 @@ export class Funcionario_teste implements Funcionario {
     },
     {
         idPessoa: 2,
-        nomePessoa: "Pedro",
+        nomePessoa: "Rafael",
         cpf: "00011122244",
         telefone: "13982111111",
         idEndereco: 2,

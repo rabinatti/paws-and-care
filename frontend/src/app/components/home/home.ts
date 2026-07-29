@@ -3,11 +3,10 @@ import { Funcionario } from '../../interfaces/Funcionario';
 import { Cargo } from '../../interfaces/Cargo';
 import { Router } from '@angular/router';
 
-import { Funcionario_teste } from '../../interfaces/Funcionario';
-import { Cargos_teste } from '../../interfaces/Cargo';
-import { LoginModal } from '../../services/login-modal';
+import { FUNCIONARIOS_MOCK } from '../../interfaces/Funcionario';
+import { CARGOS_MOCK } from '../../interfaces/Cargo';
 import { Login } from "../login/login";
-import { NgIf } from "../../../../node_modules/@angular/common/types/_common_module-chunk";
+import { Auth } from '../../services/auth';
 
 @Component({
   selector: 'app-home',
@@ -19,12 +18,12 @@ export class Home {
 
   constructor(
     //private router: Router,
-    public modalService: LoginModal
+    public authService: Auth
   ) {}
 
-  funcionarios: Funcionario[] = Funcionario_teste.funcionariosTeste
+  funcionarios: Funcionario[] = FUNCIONARIOS_MOCK.funcionariosTeste
   
-  cargos: Cargo[] = Cargos_teste.cargosTeste
+  cargos: Cargo[] = CARGOS_MOCK.cargosTeste
 
   getNomeCargo(id: number | null) {
     const cargo = this.cargos.find( c => c.idCargo === id)
@@ -32,7 +31,7 @@ export class Home {
   }
 
   goToLogin(funcionario: Funcionario) {
-    this.modalService.selecionarFuncionario(funcionario);
+    this.authService.selecionarFuncionario(funcionario);
     //this.router.navigate(['funcionarioLogin', id]);
   }
 }

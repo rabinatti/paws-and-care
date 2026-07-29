@@ -1,4 +1,3 @@
-
 <div>
     <!-- Site principal, seleção de funcionários -->
     <div>
@@ -38,7 +37,7 @@
 
     <!-- Overlay -->
     
-    @if (modalService.funcionarioSelecionado(); as funcionario) {
+    @if (authService.funcionarioSelecionado(); as funcionario) {
         <app-login [funcionario]="funcionario"></app-login>
     }
     

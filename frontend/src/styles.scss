@@ -1,5 +1,11 @@
-// FONTE
-@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap');
+
+// Include theming for Angular Material with `mat.theme()`.
+// This Sass mixin will define CSS variables that are used for styling Angular Material
+// components according to the Material 3 design spec.
+// Learn more about theming and how to use it for your application's
+// custom components at https://material.angular.dev/guide/theming
+@use '@angular/material' as mat;
+@use 'sass:color';
 
 // CORES VAR
 $back-light-color: #C6D9C4;
@@ -10,22 +16,52 @@ $med-color: #0E8C00;
 $dark-color: #074800;
 $bri-color: white;
 
+html {
+  height: 100%;
+  @include mat.theme((
+    color: (
+      primary: mat.$azure-palette,
+      tertiary: mat.$blue-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+}
+
+body {
+  color-scheme: light;
+  margin: 0;
+  height: 100%;
+
+  width: 1920px;
+  background-color: $back-light-color;
+  color: $dark-color;
+  font-family: "Source Sans 3", sans-serif;
+  padding-top: 50px;
+  padding-left: 75px;
+  padding-right: 75px;
+}
+
+// FONTE
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap');
+
+
+
 // CSS
 * {
     box-sizing: border-box;
 }
 
-body {
-    width: 1920;
-    
-    background-color: $back-light-color;
-    color: $dark-color;
-    font-family: "Source Sans 3", sans-serif;
-    padding-top: 50px;
-    padding-left: 75px;
-    padding-right: 75px;
-    margin: 0px;
+// Google Material
+.material-symbols-outlined {
+  font-variation-settings:
+  'FILL' 0,
+  'wght' 400,
+  'GRAD' 0,
+  'opsz' 24
 }
+
+// -------------------------
 
 h1 {
     font-weight: 900;
@@ -68,8 +104,7 @@ hr {
 
     input:focus-visible {
         outline: none;
-        background-color: mix(#fff, $back-med-color, 20%);
-
+        background-color: color.mix(#fff, $back-med-color, 20%);
     }
 }
 
@@ -97,51 +132,11 @@ hr {
 }
 
 .funcionario-box:hover {
-    background-color: lighten($color: $back-med-color, $amount: 7%);
+    background-color: color.adjust($back-med-color, $lightness: 7%);
 }
 
-.funcionario-info {
-    width: 100%;
-    margin: 0px 25px;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 25px;
-
-    h2 {
-        margin: 0px;
-
-        font-size: 24px;
-        font-weight: 900;
-    }
-
-    p {
-        margin: 0px;
-        
-        font-size: 18px;
-        font-weight: 400;
-    }
-
-    button {
-        width: 100%;
-        height: 40px;
-
-        margin: 0px;
-        padding: 0px;
-
-        background-color: $med-color;
-        border: 2px solid $dark-color;
-        border-radius: 5px;
-        color: $bri-color;
-
-        font-size: 16px;
-        font-weight: 900;
-    }
-
-    button:hover {
-        background-color: mix(#fff, $med-color, 20%);
-        font-size: 103%;
-    }
-    
+.snackbar {
+    --mdc-snackbar-container-color: #{$med-color} !important;
+    --mdc-snackbar-supporting-text-color: #{$bri-color} !important;
 }
+

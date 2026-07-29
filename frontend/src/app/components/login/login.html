@@ -7,5 +7,42 @@
                 <img src="{{ funcionario.fotoPessoa }}" alt="foto funcionario {{ funcionario.nomePessoa }}">
             }
         </div>
+        <div class="funcionario-info">
+            @if (funcionario.generoPessoa === "M") {
+                <p>Seja bem-vindo</p>
+            } @else {
+                <p>Seja bem-vinda</p>
+            }
+            <h2>{{ funcionario.nomePessoa }}</h2>
+            <h3>{{ getNomeCargo(funcionario.idCargoFuncionario) }}</h3>
+            <hr>
+            <p>Para acessar o sistema, por favor, entre com sua senha no campo abaixo</p>
+            <div class="funcionario-menu">
+                <div class="campo-senha">
+                    <input
+                        [type]="senhaVisivel ? 'text' : 'password'"
+                        [(ngModel)]="senhaUsuario"
+                        placeholder="Digite sua senha aqui."
+                        id="senha_funcionario"
+                        name="senha"
+                    >
+                    <button (click)="alterarMostrarSenha()" type="button">
+                         @if (senhaVisivel) {
+                            <span class="material-symbols-outlined">
+                                visibility_off
+                            </span>
+                        } @else {
+                            <span class="material-symbols-outlined">
+                                visibility
+                            </span>                            
+                        }
+                    </button>
+                </div>
+                <ul>
+                    <button (click)="autenticar()">Entrar</button>
+                    <button (click)="fechar()">Cancelar</button>
+                </ul>
+            </div>
+        </div>
     </div>
 </div>
