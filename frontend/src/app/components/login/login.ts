@@ -1,5 +1,5 @@
 import { Component, inject, Input } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { __param } from 'tslib';
@@ -9,16 +9,18 @@ import { Auth } from '../../services/auth';
 
 @Component({
   selector: 'app-login',
-  imports: [RouterLink, FormsModule],
+  imports: [FormsModule],
   templateUrl: './login.html',
   styleUrl: './login.scss',
 })
 export class Login {
   protected authService = inject(Auth);
   private snackbar = inject(MatSnackBar);
+  private router = inject(Router);
   protected senhaUsuario = "";
   
   protected senhaVisivel: boolean = false;
+  protected senhaErrada: boolean = false;
 
   cargos: Cargo[] = CARGOS_MOCK.cargosTeste;
   
@@ -51,7 +53,10 @@ export class Login {
           verticalPosition: 'top',
         }
       );
+      this.router.navigate(['funcionario', this.funcionario.idPessoa ]);
     }
+
+    this.senhaErrada = true;
   }
 
     /*

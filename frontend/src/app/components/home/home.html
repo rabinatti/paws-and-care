@@ -1,13 +1,13 @@
 <div>
     <!-- Site principal, seleção de funcionários -->
-    <div>
-        <header>
+    <div class="container">
+        <div>
             <p>Para iniciar o sistema, primeiro selecione um usúario:</p>
             <h1>Funcionários</h1>
             <hr>
-        </header>
+        </div>
         <main>
-            <section class="container">
+            <section>
                 <div class="busca">
                     <input type="text" placeholder="Procurar funcionário" />
                 </div>
@@ -37,7 +37,7 @@
 
     <!-- Overlay -->
     
-    @if (authService.funcionarioSelecionado(); as funcionario) {
+    @if (auth.funcionarioSelecionado(); as funcionario) {
         <app-login [funcionario]="funcionario"></app-login>
     }
     

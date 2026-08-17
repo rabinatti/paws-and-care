@@ -58,7 +58,7 @@
     width: 100%;
     height: 100%;
 
-    padding: 75px;
+    padding: 30px 75px 75px 75px;
     margin-top: 95px;
 
     p {
@@ -146,7 +146,18 @@
         }
     }
 
+    #senha-erro {
+        margin: 0;
+        margin-top: 8px;
+        
+        font-size: 14px;
+        text-align: center;
+        color: styles.$error-color;
+    }
+
     ul {
+        margin: 0;
+        margin-top: 4px;
         list-style: none;
         display: flex;
         flex-direction: column;

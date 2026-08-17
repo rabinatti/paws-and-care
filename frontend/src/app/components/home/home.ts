@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject} from '@angular/core';
 import { Funcionario } from '../../interfaces/Funcionario';
 import { Cargo } from '../../interfaces/Cargo';
 import { Router } from '@angular/router';
@@ -16,13 +16,9 @@ import { Auth } from '../../services/auth';
 })
 export class Home {
 
-  constructor(
-    //private router: Router,
-    public authService: Auth
-  ) {}
-
   funcionarios: Funcionario[] = FUNCIONARIOS_MOCK.funcionariosTeste
-  
+  protected auth = inject(Auth);
+
   cargos: Cargo[] = CARGOS_MOCK.cargosTeste
 
   getNomeCargo(id: number | null) {
@@ -31,7 +27,7 @@ export class Home {
   }
 
   goToLogin(funcionario: Funcionario) {
-    this.authService.selecionarFuncionario(funcionario);
+    this.auth.selecionarFuncionario(funcionario);
     //this.router.navigate(['funcionarioLogin', id]);
   }
 }

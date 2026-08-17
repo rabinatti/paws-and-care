@@ -22,6 +22,7 @@ export class FUNCIONARIOS_MOCK implements Funcionario {
     nomePessoa: string = ""
     cpf: string = ""
     telefone: string = "" 
+    email: string = ""
     idEndereco : number | null = null
     nascimentoPessoa: Date | undefined
     generoPessoa: string = ""
@@ -42,6 +43,7 @@ export class FUNCIONARIOS_MOCK implements Funcionario {
         nomePessoa: "Ana Maria Soares do Nascimento Silva",
         cpf: "00011122233",
         telefone: "13981111111",
+        email: "anamaria@sample.com",
         idEndereco: 1,
         nascimentoPessoa: new Date(1980, 0, 1),
         generoPessoa: "F",
@@ -61,6 +63,7 @@ export class FUNCIONARIOS_MOCK implements Funcionario {
         nomePessoa: "Rafael",
         cpf: "00011122244",
         telefone: "13982111111",
+        email: "rafael@sample.com",
         idEndereco: 2,
         nascimentoPessoa: new Date(1980, 7, 25),
         generoPessoa: "M",
@@ -80,6 +83,7 @@ export class FUNCIONARIOS_MOCK implements Funcionario {
         nomePessoa: "Maria",
         cpf: "00011122255",
         telefone: "13983111111",
+        email: "maria@outrosample.com.br",
         idEndereco: 3,
         nascimentoPessoa: new Date(1987, 11, 8),
         generoPessoa: "F",
@@ -99,6 +103,7 @@ export class FUNCIONARIOS_MOCK implements Funcionario {
         nomePessoa: "Lisa",
         cpf: "00011122266",
         telefone: "13986111111",
+        email: "lisa@sample.com",
         idEndereco: 4,
         nascimentoPessoa: new Date(1994, 9, 10),
         generoPessoa: "F",
@@ -118,6 +123,7 @@ export class FUNCIONARIOS_MOCK implements Funcionario {
         nomePessoa: "Elisa",
         cpf: "00011122277",
         telefone: "13986111111",
+        email: "elisa@sample.com",
         idEndereco: 6,
         nascimentoPessoa: new Date(1986, 5, 7),
         generoPessoa: "O",

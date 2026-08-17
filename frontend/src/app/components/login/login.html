@@ -38,6 +38,9 @@
                         }
                     </button>
                 </div>
+                @if (senhaErrada) {
+                    <p id="senha-erro">Senha incorreta, por favor, tente novamente</p>
+                }
                 <ul>
                     <button (click)="autenticar()">Entrar</button>
                     <button (click)="fechar()">Cancelar</button>

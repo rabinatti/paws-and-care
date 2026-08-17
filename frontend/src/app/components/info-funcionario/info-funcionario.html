@@ -1,0 +1,27 @@
+<div class="header-page">
+    <app-header-menu></app-header-menu> 
+</div>
+<div class="main-page">
+    <div class="secao">
+        <h2>Opções:</h2>
+        <hr>
+        <div class="opcoes-extras">
+            <button>Ver todos os funcionários</button>
+            <button>Adicionar funncinários</button>
+            <button>Gerencias Cargos</button>
+            <button>Adcionar cargo</button>
+        </div>
+    </div>
+    <div class="secao">
+        <h2>Informações Pessoais</h2>
+        <hr>
+        <div class="info-pessoal">
+            <div class="info-pessoal-colunas">
+                <p><strong>Nome:</strong> {{funcionarioLogado()?.nomePessoa }}</p>
+                <p><strong>Nascimento:</strong> {{funcionarioLogado()?.nascimentoPessoa }}</p>
+                <p><strong>E-mail:</strong> {{funcionarioLogado()?.email }}</p>
+            </div>
+        </div>
+
+    </div>
+</div>

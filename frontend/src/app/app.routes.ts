@@ -1,23 +1,24 @@
 import { Routes } from '@angular/router';
 import { Home } from './components/home/home';
-import { Login } from './components/login/login';
+import { InfoFuncionario } from './components/info-funcionario/info-funcionario';
+import { authGuard } from './guards/auth-guard';
+import { selfOnlyGuard } from './guards/self-only-guard';
+import { guestOnlyGuard } from './guards/guest-only-guard';
 
 export const routes: Routes = [
     {
         path: 'home',
-        component: Home
-        /*
-        children: [
-            {
-                path: 'funcionarioLogin/:id',
-                component: Login
-            }
-        ]
-        */
+        component: Home,
+        canActivate: [guestOnlyGuard]
     },
     {
-        path: 'funcionarioLogin/:id',
-        component: Login
+        path: '', 
+        redirectTo: 'home', 
+        pathMatch: 'full'
     },
-    {path: '', redirectTo: 'home', pathMatch: 'full'}
+    {
+        path: 'funcionario/:id',
+        component: InfoFuncionario,
+        canActivate: [authGuard, selfOnlyGuard]
+    }
 ];

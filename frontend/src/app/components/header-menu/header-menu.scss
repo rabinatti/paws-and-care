@@ -1,0 +1,9 @@
+@use '../../../styles.scss';
+
+.header-menu {
+    width: 100%;
+    height: 140px;
+
+    min-height: 140px;
+    background-color: styles.$med-color;
+}
